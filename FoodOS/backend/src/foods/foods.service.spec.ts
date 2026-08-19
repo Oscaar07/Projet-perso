@@ -1,0 +1,23 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { FoodsService } from './foods.service';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { Food } from './food.entity';
+
+describe('FoodsService', () => {
+  let service: FoodsService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        FoodsService,
+        {provide: getRepositoryToken(Food), useValue: {}},
+      ],
+    }).compile();
+
+    service = module.get<FoodsService>(FoodsService);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+  });
+});
