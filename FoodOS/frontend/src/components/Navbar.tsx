@@ -15,6 +15,7 @@ export function NavBar() {
         <nav>
             <Link to="/">Inventaire</Link>
             <Link to="/ajouter">Ajouter un aliment</Link>
+            <Link to="/tableau-de-bord">Tableau de bord</Link>
             
             {isAuthenticated ? (
                 <button onClick={handleLogout}>Deconnexion</button>

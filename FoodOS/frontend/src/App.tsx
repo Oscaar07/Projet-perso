@@ -6,6 +6,7 @@ import { EditFood } from './pages/EditFood'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { Dashboard } from './pages/Dashboard'
 
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
           <Route path="/modifier/:id" element={<ProtectedRoute><EditFood/></ProtectedRoute>}/>
           <Route path="/connexion" element={<Login/>}/>
           <Route path="/inscription" element={<Register/>}/>
+          <Route path='/tableau-de-bord' element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
         </Routes>
       </div>
     )

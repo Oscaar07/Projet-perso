@@ -8,7 +8,9 @@ export function Inventory (){
 
     if(loading) return <p>Chargement...</p>
     if (error) return <p>Error : {error}</p>
-    const urgentFoods = foods.filter(f => ['urgent', 'expired'].includes(getExpirationStatus(f.expirationDate)))
+    const priorityStatuses = ['urgent', 'expired']
+    const urgentFoods = foods.filter(f => priorityStatuses.includes(getExpirationStatus(f.expirationDate)))
+    const otherFoods = foods.filter(f => !priorityStatuses.includes(getExpirationStatus(f.expirationDate)))
     return (
         <div>
             {urgentFoods.length > 0 && (
@@ -19,7 +21,7 @@ export function Inventory (){
                     ))}
                 </section>
             )}
-            <FoodList foods={foods} onDelete={deleteFood} />
+            <FoodList foods={otherFoods} onDelete={deleteFood} />
         </div>
     )
 }
